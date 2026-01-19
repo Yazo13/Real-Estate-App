@@ -1,0 +1,123 @@
+.navbar {
+  height: 80px;
+  display: flex;
+  align-items: center;
+  border-bottom: 1px solid var(--border-color);
+  position: sticky;
+  top: 0;
+  background: var(--bg-main);
+  z-index: 1000;
+  backdrop-filter: blur(10px);
+
+  .nav-container {
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+    align-items: center;
+  }
+
+  .logo {
+    font-size: 24px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    color: var(--white);
+    
+    .purple {
+      color: var(--purple-accent);
+    }
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 30px;
+    align-items: center;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+
+    li {
+      a {
+        color: var(--white);
+        text-decoration: none;
+        font-weight: 500;
+        transition: color 0.3s;
+
+        &:hover {
+          color: var(--purple-accent);
+        }
+
+        &.active {
+          color: var(--purple-accent);
+        }
+      }
+
+      .btn-auth {
+        background: var(--purple-accent);
+        padding: 10px 25px;
+        border-radius: 8px;
+        color: var(--white);
+        font-weight: 600;
+        transition: all 0.3s;
+
+        &:hover {
+          background: transparent;
+          border: 1px solid var(--purple-accent);
+          color: var(--purple-accent);
+        }
+      }
+    }
+
+    .user-menu {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .user-info {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 4px;
+
+      .user-name {
+        color: var(--white);
+        font-weight: 500;
+        font-size: 14px;
+      }
+
+      .user-role {
+        font-size: 12px;
+        color: var(--text-grey);
+      }
+    }
+
+    .btn-logout {
+      background: transparent;
+      border: 1px solid var(--border-color);
+      color: var(--white);
+      padding: 8px 16px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 500;
+      transition: all 0.3s;
+
+      &:hover {
+        border-color: var(--purple-accent);
+        color: var(--purple-accent);
+      }
+    }
+  }
+}
+
+@media (max-width: 768px) {
+  .navbar {
+    .nav-links {
+      gap: 16px;
+      font-size: 14px;
+
+      .user-info {
+        display: none;
+      }
+    }
+  }
+}

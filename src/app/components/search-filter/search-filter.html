@@ -1,1 +1,60 @@
-<p>search-filter works!</p>
+<form [formGroup]="searchForm" class="search-filter" (ngSubmit)="onSearch()">
+  <div class="search-bar">
+    <input 
+      type="text" 
+      formControlName="search"
+      placeholder="Search For A Property"
+      class="search-input">
+  </div>
+  
+  <div class="filters">
+    <div class="filter-group">
+      <label>📍 Location</label>
+      <select formControlName="location" class="filter-select">
+        <option value="">Select Location</option>
+        <option *ngFor="let loc of locations" [value]="loc">{{ loc }}</option>
+      </select>
+    </div>
+
+    <div class="filter-group">
+      <label>🏠 Property Type</label>
+      <select formControlName="propertyType" class="filter-select">
+        <option value="">Select Property Type</option>
+        <option *ngFor="let type of propertyTypes" [value]="type">{{ type }}</option>
+      </select>
+    </div>
+
+    <div class="filter-group">
+      <label>💰 Pricing Range</label>
+      <select formControlName="priceRange" class="filter-select">
+        <option value="">Select Price Range</option>
+        <option *ngFor="let range of priceRanges" [value]="range.label">{{ range.label }}</option>
+      </select>
+    </div>
+
+    <div class="filter-group">
+      <label>📐 Property Size</label>
+      <select formControlName="propertySize" class="filter-select">
+        <option value="">Select Size</option>
+        <option value="small">Under 1000 sqft</option>
+        <option value="medium">1000 - 2000 sqft</option>
+        <option value="large">Over 2000 sqft</option>
+      </select>
+    </div>
+
+    <div class="filter-group">
+      <label>📅 Build Year</label>
+      <select formControlName="buildYear" class="filter-select">
+        <option value="">Select Year</option>
+        <option value="2020">2020+</option>
+        <option value="2010">2010-2019</option>
+        <option value="2000">2000-2009</option>
+        <option value="1990">Before 2000</option>
+      </select>
+    </div>
+
+    <button type="submit" class="btn-search">
+      🔍 Find Property
+    </button>
+  </div>
+</form>

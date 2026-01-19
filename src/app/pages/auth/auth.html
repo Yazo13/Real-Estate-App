@@ -1,1 +1,153 @@
-<p>auth works!</p>
+<div class="auth-container">
+  <div class="auth-card">
+    <div class="auth-header">
+      <h1>{{ isLoginMode ? 'Welcome Back' : 'Create Account' }}</h1>
+      <p>{{ isLoginMode ? 'Sign in to your account' : 'Join Estatein today' }}</p>
+    </div>
+
+    <div class="auth-tabs">
+      <button 
+        class="tab-btn" 
+        [class.active]="isLoginMode"
+        (click)="toggleMode()">
+        Login
+      </button>
+      <button 
+        class="tab-btn" 
+        [class.active]="!isLoginMode"
+        (click)="toggleMode()">
+        Register
+      </button>
+    </div>
+
+    <div class="auth-form">
+      <!-- Login Form -->
+      <form *ngIf="isLoginMode" [formGroup]="loginForm" (ngSubmit)="onLogin()">
+        <div class="form-group">
+          <label for="login-email">Email</label>
+          <input 
+            id="login-email"
+            type="email" 
+            formControlName="email"
+            placeholder="Enter your email"
+            [class.error]="isFieldInvalid(loginForm, 'email')">
+          <span class="error-message" *ngIf="isFieldInvalid(loginForm, 'email')">
+            {{ getFieldError(loginForm, 'email') }}
+          </span>
+        </div>
+
+        <div class="form-group">
+          <label for="login-password">Password</label>
+          <input 
+            id="login-password"
+            type="password" 
+            formControlName="password"
+            placeholder="Enter your password"
+            [class.error]="isFieldInvalid(loginForm, 'password')">
+          <span class="error-message" *ngIf="isFieldInvalid(loginForm, 'password')">
+            {{ getFieldError(loginForm, 'password') }}
+          </span>
+        </div>
+
+        <button 
+          type="submit" 
+          class="btn-primary submit-btn"
+          [disabled]="isLoading || loginForm.invalid">
+          {{ isLoading ? 'Signing in...' : 'Sign In' }}
+        </button>
+      </form>
+
+      <!-- Register Form -->
+      <form *ngIf="!isLoginMode" [formGroup]="registerForm" (ngSubmit)="onRegister()">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="register-firstname">First Name</label>
+            <input 
+              id="register-firstname"
+              type="text" 
+              formControlName="firstName"
+              placeholder="Enter first name"
+              [class.error]="isFieldInvalid(registerForm, 'firstName')">
+            <span class="error-message" *ngIf="isFieldInvalid(registerForm, 'firstName')">
+              {{ getFieldError(registerForm, 'firstName') }}
+            </span>
+          </div>
+
+          <div class="form-group">
+            <label for="register-lastname">Last Name</label>
+            <input 
+              id="register-lastname"
+              type="text" 
+              formControlName="lastName"
+              placeholder="Enter last name"
+              [class.error]="isFieldInvalid(registerForm, 'lastName')">
+            <span class="error-message" *ngIf="isFieldInvalid(registerForm, 'lastName')">
+              {{ getFieldError(registerForm, 'lastName') }}
+            </span>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="register-email">Email</label>
+          <input 
+            id="register-email"
+            type="email" 
+            formControlName="email"
+            placeholder="Enter your email"
+            [class.error]="isFieldInvalid(registerForm, 'email')">
+          <span class="error-message" *ngIf="isFieldInvalid(registerForm, 'email')">
+            {{ getFieldError(registerForm, 'email') }}
+          </span>
+        </div>
+
+        <div class="form-group">
+          <label for="register-password">Password</label>
+          <input 
+            id="register-password"
+            type="password" 
+            formControlName="password"
+            placeholder="Enter password (min 6 characters)"
+            [class.error]="isFieldInvalid(registerForm, 'password')">
+          <span class="error-message" *ngIf="isFieldInvalid(registerForm, 'password')">
+            {{ getFieldError(registerForm, 'password') }}
+          </span>
+        </div>
+
+        <div class="form-group">
+          <label for="register-confirm-password">Confirm Password</label>
+          <input 
+            id="register-confirm-password"
+            type="password" 
+            formControlName="confirmPassword"
+            placeholder="Confirm your password"
+            [class.error]="isFieldInvalid(registerForm, 'confirmPassword')">
+          <span class="error-message" *ngIf="isFieldInvalid(registerForm, 'confirmPassword')">
+            {{ getFieldError(registerForm, 'confirmPassword') }}
+          </span>
+        </div>
+
+        <button 
+          type="submit" 
+          class="btn-primary submit-btn"
+          [disabled]="isLoading || registerForm.invalid">
+          {{ isLoading ? 'Creating account...' : 'Create Account' }}
+        </button>
+      </form>
+
+      <div class="error-alert" *ngIf="errorMessage">
+        {{ errorMessage }}
+      </div>
+    </div>
+
+    <div class="auth-footer">
+      <p *ngIf="isLoginMode">
+        Don't have an account? 
+        <a (click)="toggleMode()">Sign up</a>
+      </p>
+      <p *ngIf="!isLoginMode">
+        Already have an account? 
+        <a (click)="toggleMode()">Sign in</a>
+      </p>
+    </div>
+  </div>
+</div>

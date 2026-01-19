@@ -1,1 +1,152 @@
-<p>property-details works!</p>
+<div class="property-details-page" *ngIf="property">
+  <div class="container">
+    <div class="property-header">
+      <h1>{{ property.title }}</h1>
+      <p class="property-location">📍 {{ property.location }}</p>
+      <p class="property-price">{{ property.price | currencyFormat }}</p>
+    </div>
+
+    <div class="property-gallery">
+      <div class="main-image">
+        <img [src]="property.imageUrl" [alt]="property.title" />
+      </div>
+    </div>
+
+    <div class="property-content">
+      <div class="property-info">
+        <div class="info-section">
+          <h2>Description</h2>
+          <p>{{ property.description || 'No description available.' }}</p>
+        </div>
+
+        <div class="info-section">
+          <h2>Key Features</h2>
+          <div class="property-specs">
+            <div class="spec-card">
+              <span class="spec-icon">🛏️</span>
+              <div>
+                <h3>{{ property.beds }}</h3>
+                <p>Bedrooms</p>
+              </div>
+            </div>
+            <div class="spec-card">
+              <span class="spec-icon">🚿</span>
+              <div>
+                <h3>{{ property.baths }}</h3>
+                <p>Bathrooms</p>
+              </div>
+            </div>
+            <div class="spec-card">
+              <span class="spec-icon">📐</span>
+              <div>
+                <h3>{{ property.sqft }}</h3>
+                <p>Square Feet</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="inquiry-section">
+        <h2>Inquire About {{ property.title }}</h2>
+        <p>Interested in this property? Fill out the form below. Our real estate experts will get back to you.</p>
+
+        <form [formGroup]="inquiryForm" (ngSubmit)="onSubmitInquiry()" class="inquiry-form">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="firstName">First Name</label>
+              <input 
+                id="firstName"
+                type="text" 
+                formControlName="firstName"
+                placeholder="Enter First Name"
+                [class.error]="isFieldInvalid('firstName')">
+              <span class="error-message" *ngIf="isFieldInvalid('firstName')">
+                {{ getFieldError('firstName') }}
+              </span>
+            </div>
+
+            <div class="form-group">
+              <label for="lastName">Last Name</label>
+              <input 
+                id="lastName"
+                type="text" 
+                formControlName="lastName"
+                placeholder="Enter Last Name"
+                [class.error]="isFieldInvalid('lastName')">
+              <span class="error-message" *ngIf="isFieldInvalid('lastName')">
+                {{ getFieldError('lastName') }}
+              </span>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="email">Email</label>
+              <input 
+                id="email"
+                type="email" 
+                formControlName="email"
+                placeholder="Enter your Email"
+                [class.error]="isFieldInvalid('email')">
+              <span class="error-message" *ngIf="isFieldInvalid('email')">
+                {{ getFieldError('email') }}
+              </span>
+            </div>
+
+            <div class="form-group">
+              <label for="phone">Phone</label>
+              <input 
+                id="phone"
+                type="tel" 
+                formControlName="phone"
+                placeholder="Enter Phone Number"
+                [class.error]="isFieldInvalid('phone')">
+              <span class="error-message" *ngIf="isFieldInvalid('phone')">
+                {{ getFieldError('phone') }}
+              </span>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="message">Message</label>
+            <textarea 
+              id="message"
+              formControlName="message"
+              placeholder="Enter your Message here"
+              rows="5"
+              [class.error]="isFieldInvalid('message')"></textarea>
+            <span class="error-message" *ngIf="isFieldInvalid('message')">
+              {{ getFieldError('message') }}
+            </span>
+          </div>
+
+          <button 
+            type="submit" 
+            class="btn-primary submit-btn"
+            [disabled]="isSubmitting || inquiryForm.invalid">
+            {{ isSubmitting ? 'Sending...' : 'Send Your Message' }}
+          </button>
+
+          <div class="success-message" *ngIf="submitSuccess">
+            Thank you! Your inquiry has been sent successfully. We'll get back to you soon.
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="loading" *ngIf="isLoading">
+  <div class="loading-content">
+    <p>Loading property details...</p>
+  </div>
+</div>
+
+<div *ngIf="!property && !isLoading" class="not-found">
+  <div class="not-found-content">
+    <h2>Property Not Found</h2>
+    <p>The property you're looking for doesn't exist.</p>
+    <a routerLink="/properties" class="btn-primary">Back to Properties</a>
+  </div>
+</div>

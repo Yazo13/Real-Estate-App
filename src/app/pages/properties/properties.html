@@ -1,1 +1,31 @@
-<p>properties works!</p>
+<section class="properties-page">
+  <div class="container">
+    <div class="page-header">
+      <h1>Discover a World of Possibilities</h1>
+      <p>Explore our diverse collection of properties. Each listing offers unique opportunities for your real estate journey.</p>
+    </div>
+
+    <app-search-filter></app-search-filter>
+
+    <div class="properties-content">
+      <div *ngIf="isLoading" class="loading">
+        <p>Loading properties...</p>
+      </div>
+
+      <div *ngIf="errorMessage" class="error-alert">
+        {{ errorMessage }}
+      </div>
+
+      <div *ngIf="!isLoading && !errorMessage" class="properties-grid">
+        <app-property-card 
+          *ngFor="let property of filteredProperties" 
+          [property]="property">
+        </app-property-card>
+      </div>
+
+      <div *ngIf="!isLoading && filteredProperties.length === 0" class="no-results">
+        <p>No properties found matching your criteria.</p>
+      </div>
+    </div>
+  </div>
+</section>

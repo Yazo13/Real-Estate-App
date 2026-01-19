@@ -1,0 +1,135 @@
+.hero {
+  min-height: 70vh;
+  background: linear-gradient(135deg, rgba(112, 59, 247, 0.1) 0%, rgba(20, 20, 20, 0.9) 100%),
+              url('https://images.unsplash.com/photo-1600585154340-be6161a56a0c') center/cover;
+  position: relative;
+  display: flex;
+  align-items: center;
+  padding: 80px 0;
+
+  .hero-overlay {
+    width: 100%;
+  }
+
+  .hero-title {
+    font-size: 56px;
+    font-weight: 700;
+    color: var(--white);
+    margin-bottom: 20px;
+    line-height: 1.2;
+  }
+
+  .hero-subtitle {
+    font-size: 18px;
+    color: var(--text-grey);
+    margin-bottom: 40px;
+    max-width: 600px;
+    line-height: 1.6;
+  }
+}
+
+.featured-section,
+.testimonials-section {
+  padding: 80px 0;
+}
+
+.section-header {
+  text-align: center;
+  margin-bottom: 48px;
+
+  h2 {
+    font-size: 42px;
+    font-weight: 700;
+    color: var(--white);
+    margin-bottom: 16px;
+  }
+
+  p {
+    font-size: 16px;
+    color: var(--text-grey);
+    max-width: 700px;
+    margin: 0 auto 24px;
+    line-height: 1.6;
+  }
+
+  .btn-view-all {
+    display: inline-block;
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    color: var(--white);
+    padding: 12px 24px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 500;
+    transition: all 0.3s;
+
+    &:hover {
+      border-color: var(--purple-accent);
+      color: var(--purple-accent);
+    }
+  }
+}
+
+.property-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+  gap: 32px;
+}
+
+.testimonials-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 24px;
+}
+
+.cta-section {
+  padding: 80px 0;
+  background: var(--card-bg);
+  text-align: center;
+  border-top: 1px solid var(--border-color);
+  border-bottom: 1px solid var(--border-color);
+
+  h2 {
+    font-size: 42px;
+    font-weight: 700;
+    color: var(--white);
+    margin-bottom: 16px;
+  }
+
+  p {
+    font-size: 16px;
+    color: var(--text-grey);
+    max-width: 700px;
+    margin: 0 auto 32px;
+    line-height: 1.6;
+  }
+
+  .btn-primary {
+    display: inline-block;
+    padding: 16px 32px;
+    font-size: 16px;
+    font-weight: 600;
+    text-decoration: none;
+  }
+}
+
+@media (max-width: 768px) {
+  .hero {
+    .hero-title {
+      font-size: 36px;
+    }
+
+    .hero-subtitle {
+      font-size: 16px;
+    }
+  }
+
+  .section-header h2 {
+    font-size: 32px;
+  }
+
+  .property-grid,
+  .testimonials-grid {
+    grid-template-columns: 1fr;
+  }
+}

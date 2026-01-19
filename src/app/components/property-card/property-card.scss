@@ -1,0 +1,116 @@
+.property-card {
+  background: var(--card-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  overflow: hidden;
+  transition: transform 0.3s, box-shadow 0.3s;
+  cursor: pointer;
+
+  &:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 32px rgba(112, 59, 247, 0.2);
+  }
+}
+
+.property-image {
+  position: relative;
+  width: 100%;
+  height: 250px;
+  overflow: hidden;
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.3s;
+  }
+
+  &:hover img {
+    transform: scale(1.05);
+  }
+
+  .property-badge {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    background: var(--purple-accent);
+    color: var(--white);
+    padding: 6px 12px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 600;
+  }
+}
+
+.property-content {
+  padding: 20px;
+
+  h3 {
+    margin: 0 0 8px 0;
+    color: var(--white);
+    font-size: 20px;
+    font-weight: 600;
+  }
+
+  .property-location {
+    color: var(--text-grey);
+    font-size: 14px;
+    margin-bottom: 12px;
+  }
+
+  .property-description {
+    color: var(--text-grey);
+    font-size: 14px;
+    line-height: 1.6;
+    margin-bottom: 16px;
+  }
+
+  .property-specs {
+    display: flex;
+    gap: 16px;
+    margin-bottom: 20px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--border-color);
+
+    .spec-item {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--text-grey);
+      font-size: 14px;
+
+      .spec-icon {
+        font-size: 16px;
+      }
+    }
+  }
+
+  .property-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    .property-price {
+      margin: 0;
+      color: var(--purple-accent);
+      font-size: 24px;
+      font-weight: 700;
+    }
+
+    .btn-view-details {
+      background: var(--purple-accent);
+      color: var(--white);
+      padding: 10px 20px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 500;
+      transition: all 0.3s;
+
+      &:hover {
+        background: transparent;
+        border: 1px solid var(--purple-accent);
+        color: var(--purple-accent);
+      }
+    }
+  }
+}

@@ -1,0 +1,13 @@
+<div class="testimonial-card">
+  <div class="rating">
+    <span *ngFor="let star of [].constructor(rating)" class="star">★</span>
+  </div>
+  <p class="comment">{{ comment | truncate: 150 }}</p>
+  <div class="author">
+    <div class="avatar" [style.background-image]="'url(' + (avatar || 'https://ui-avatars.com/api/?name=' + name + '&background=703BF7&color=fff') + ')'"></div>
+    <div class="author-info">
+      <h4>{{ name }}</h4>
+      <p class="location">{{ location }}</p>
+    </div>
+  </div>
+</div>

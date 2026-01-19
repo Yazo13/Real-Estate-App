@@ -1,1 +1,23 @@
-<p>navbar works!</p>
+<nav class="navbar">
+  <div class="container nav-container">
+    <div class="logo" routerLink="/" style="cursor: pointer;">
+      <span class="purple">Estate</span>in
+    </div>
+    <ul class="nav-links">
+      <li><a routerLink="/" routerLinkActive="active">Home</a></li>
+      <li><a routerLink="/properties" routerLinkActive="active">Properties</a></li>
+      <li *ngIf="!isAuthenticated()">
+        <a routerLink="/auth" class="btn-auth">Sign In</a>
+      </li>
+      <li *ngIf="isAuthenticated()" class="user-menu">
+        <div class="user-info">
+          <span class="user-name">{{ currentUser?.firstName }} {{ currentUser?.lastName }}</span>
+          <span class="user-role" [appHighlight]="currentUser?.role" highlightColor="#703BF7">
+            {{ currentUser?.role | titlecase }}
+          </span>
+        </div>
+        <button class="btn-logout" (click)="logout()">Logout</button>
+      </li>
+    </ul>
+  </div>
+</nav>

@@ -1,1 +1,54 @@
-<p>home works!</p>
+<section class="hero">
+  <div class="hero-overlay">
+    <div class="container">
+      <h1 class="hero-title">Find Your Dream Property</h1>
+      <p class="hero-subtitle">Your journey to finding the perfect property begins here. Explore our listings to find the home that matches your dreams.</p>
+      
+      <app-search-filter></app-search-filter>
+    </div>
+  </div>
+</section>
+
+<section class="featured-section">
+  <div class="container">
+    <div class="section-header">
+      <h2>Featured Properties</h2>
+      <p>Explore our handpicked selection of featured properties. Each listing offers a glimpse into exceptional homes and investments available through Estatein.</p>
+      <a routerLink="/properties" class="btn-view-all">View All Properties</a>
+    </div>
+    
+    <div class="property-grid">
+      <app-property-card 
+        *ngFor="let property of featuredProperties" 
+        [property]="property">
+      </app-property-card>
+    </div>
+  </div>
+</section>
+
+<section class="testimonials-section">
+  <div class="container">
+    <div class="section-header">
+      <h2>What Our Clients Say</h2>
+      <p>Read the success stories and heartfelt testimonials from our valued clients. Discover why they chose Estatein for their real estate needs.</p>
+    </div>
+    
+    <div class="testimonials-grid">
+      <app-testimonial-card 
+        *ngFor="let testimonial of testimonials"
+        [name]="testimonial.name"
+        [location]="testimonial.location"
+        [rating]="testimonial.rating"
+        [comment]="testimonial.comment">
+      </app-testimonial-card>
+    </div>
+  </div>
+</section>
+
+<section class="cta-section">
+  <div class="container">
+    <h2>Start Your Real Estate Journey Today</h2>
+    <p>Your dream property is just a click away. Whether you're looking for a new home, a strategic investment, or expert real estate advice, Estatein is here to assist you every step of the way.</p>
+    <a routerLink="/properties" class="btn-primary">Explore Properties</a>
+  </div>
+</section>
